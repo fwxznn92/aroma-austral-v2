@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luigui Parfum — Catálogo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <h1 class="logo" id="store-logo">Luigui Parfum</h1>
+    <p class="lema" id="store-subtitle">Perfumes sellados y decants · Tienda física en Isla de Yaquil · Entregas en Santa Cruz y envíos a todo Chile</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Buscador -->
+    <section class="buscador" aria-label="Buscar perfumes">
+      <input type="search" id="buscador" placeholder="Buscar perfume, marca o notas..." aria-label="Buscar perfumes">
+    </section>
+
+    <!-- Selector de presentación (Todos / Sellados / Decants) -->
+    <nav class="presentaciones" aria-label="Presentación">
+      <button type="button" class="presentacion-btn activo" data-presentacion="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="presentacion-btn" data-presentacion="Sellados" aria-pressed="false">Sellados</button>
+      <button type="button" class="presentacion-btn" data-presentacion="Decants" aria-pressed="false">Decants</button>
+    </nav>
+
+    <!-- Botones de categoría -->
+    <nav class="categorias" aria-label="Categorías">
+      <button type="button" class="categoria-btn activo" data-categoria="Todos" aria-pressed="true">Todos</button>
+      <button type="button" class="categoria-btn" data-categoria="Hombre" aria-pressed="false">Hombre</button>
+      <button type="button" class="categoria-btn" data-categoria="Mujer" aria-pressed="false">Mujer</button>
+      <button type="button" class="categoria-btn" data-categoria="Unisex" aria-pressed="false">Unisex</button>
+      <button type="button" class="categoria-btn" data-categoria="Árabes" aria-pressed="false">Árabes</button>
+    </nav>
+
+    <!-- Grilla de productos (vacía; se llenará con JS en la Fase 2) -->
+    <section id="productos" class="grilla" aria-live="polite"></section>
+  </main>
+
+  <!-- Botón flotante del carrito -->
+  <button id="btn-carrito" class="carrito-flotante" aria-label="Abrir carrito">
+    <span aria-hidden="true">🛍</span>
+    <span id="carrito-contador" class="carrito-contador">0</span>
+  </button>
+
+  <!-- Fondo oscuro tras el panel (oculto) -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- Panel del carrito (maqueta oculta) -->
+  <aside id="panel-carrito" class="panel-carrito" aria-label="Carrito de compras" hidden>
+    <div class="panel-cabecera">
+      <h2>Tu carrito</h2>
+      <button id="cerrar-carrito" class="cerrar" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div id="carrito-items" class="carrito-items">
+      <p class="carrito-vacio">Tu carrito está vacío.</p>
+    </div>
+    <div class="panel-pie">
+      <div class="total">
+        <span>Total</span>
+        <strong id="carrito-total">$0</strong>
+      </div>
+      <button id="btn-confirmar" class="btn-confirmar">Confirmar pedido por WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Scripts: primero los datos, luego la lógica -->
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
